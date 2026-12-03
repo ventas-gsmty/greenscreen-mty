@@ -1,246 +1,440 @@
-<!DOCTYPE html>
-<html lang="es">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Screen Monterrey | Studio & Entertainment</title>
-    
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2300FF00%22/></svg>">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        html { scroll-behavior: smooth; }
-        :root { --primary: #00FF00; }
-        .bg-studio { background-color: #000000; }
-        .text-primary { color: var(--primary); }
-        .bg-primary { background-color: var(--primary); }
-        .green-neon-glow { text-shadow: 0 0 15px rgba(0, 255, 0, 0.4); }
-        
-        .btn-green { 
-            background-color: var(--primary); 
-            color: #000000;
-            transition: all 0.3s ease; 
-            font-weight: 900;
-        }
-        .btn-green:hover { 
-            background-color: #00cc00; 
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0, 255, 0, 0.4); 
-        }
-
-        /* Estilos del Carrusel */
-        .carousel-container { position: relative; overflow: hidden; border-radius: 1rem; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.1); }
-        .slide { display: none; min-height: 600px; background-size: cover; background-position: center; transition: opacity 0.8s ease-in-out; }
-        .slide.active { display: flex; align-items: flex-end; }
-        
-        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: all 0.3s ease; cursor: pointer; }
-        .dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
-
-        .brand-name { text-transform: none !important; font-family: ui-sans-serif, system-ui, sans-serif; }
-        input::placeholder { color: #52525b; }
-        
-        .qr-card {
-            background: linear-gradient(145deg, #111, #000);
-            border: 1px solid rgba(0, 255, 0, 0.1);
-        }
-    </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1280642620230463');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1280642620230463&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #2c5eb2; -webkit-text-stroke: #2c5eb2; background-color: #0f1010}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #2c5eb2; -webkit-text-stroke: #2c5eb2; background-color: #0f1010; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
 </head>
-<body class="bg-studio text-gray-100 font-sans antialiased">
-
-    <header class="fixed w-full z-50 top-0 bg-black/90 backdrop-blur-xl border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-6 bg-primary shadow-[0_0_10px_rgba(0,255,0,0.3)]"></div>
-                    <div class="flex flex-col leading-tight">
-                        <span class="text-xl font-extrabold tracking-tight text-white brand-name">Green Screen</span>
-                        <span class="text-xl font-extrabold tracking-tight text-white flex items-center brand-name">Monterrey<span class="text-[8px] align-top ml-0.5">TM</span></span>
-                    </div>
-                </div>
-                <nav class="hidden md:flex space-x-8 text-[10px] uppercase font-black tracking-[0.25em]">
-                    <a href="#inicio" class="hover:text-primary transition-colors">GSMty</a>
-                    <a href="#promo" class="text-primary hover:text-white transition-colors italic">Agenda ahora</a>
-                    <a href="#contacto" class="hover:text-primary transition-colors border border-white/20 px-4 py-1.5 rounded-full">Contacto</a>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section id="inicio" class="pt-28 pb-12 px-4 max-w-7xl mx-auto text-left">
-            <div class="carousel-container shadow-2xl relative">
-                
-                <div class="slide active p-8 md:p-20" style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/Wallpaper.jpg');">
-                    <div class="max-w-2xl relative z-10">
-                        <h1 class="text-5xl md:text-8xl font-black mb-6 uppercase leading-[0.85] italic tracking-tighter">Estudio <br><span class="text-primary green-neon-glow">Pop Up</span></h1>
-                        <p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4">Llevamos la producción a tu evento</p>
-                    </div>
-                </div>
-                
-                <div class="slide p-8 md:p-20" style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_02.webp');">
-                    <div class="max-w-2xl relative z-10">
-                        <h2 class="text-5xl md:text-8xl font-black mb-6 uppercase leading-[0.85] italic tracking-tighter">Completamente <br><span class="text-primary green-neon-glow">Personalizable</span></h2>
-                        <p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4">Tus fondos, tu marca, tu estilo</p>
-                    </div>
-                </div>
-
-                <div class="slide p-8 md:p-20" style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_03.webp');">
-                    <div class="max-w-2xl relative z-10">
-                        <h2 class="text-5xl md:text-8xl font-black mb-6 uppercase leading-[0.85] italic tracking-tighter">Fotografía <br><span class="text-primary green-neon-glow">y Video</span></h2>
-                        <p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4">Momentos capturados para siempre</p>
-                    </div>
-                </div>
-
-                <div class="slide p-8 md:p-20" style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_04.webp');">
-                    <div class="max-w-2xl relative z-10">
-                        <h2 class="text-5xl md:text-8xl font-black mb-6 uppercase leading-[0.85] italic tracking-tighter">Vive la <br><span class="text-primary green-neon-glow">Experiencia</span></h2>
-                        <p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4">Adéntrate en la magia del evento</p>
-                    </div>
-                </div>
-
-                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-                    <div class="dot active" onclick="currentSlideTo(0)"></div>
-                    <div class="dot" onclick="currentSlideTo(1)"></div>
-                    <div class="dot" onclick="currentSlideTo(2)"></div>
-                    <div class="dot" onclick="currentSlideTo(3)"></div>
-                </div>
-
-                <div class="absolute bottom-8 right-8 flex gap-3 z-20">
-                    <button onclick="moveSlide(-1)" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:text-black transition-all">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <button onclick="moveSlide(1)" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:text-black transition-all">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-12 px-6">
-            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between border-y border-white/5 py-10 gap-8">
-                <div class="text-left">
-                    <h3 class="text-2xl font-black italic uppercase tracking-tighter text-white">Generando nuevas experiencias</h3>
-                    <p class="text-zinc-500 text-xs uppercase tracking-widest mt-2">Síguenos en Instagram</p>
-                </div>
-                <a href="https://www.instagram.com/greenscreenmonterrey/" target="_blank" class="flex items-center gap-4 bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-500 px-8 py-4 rounded-full font-black text-xs uppercase tracking-widest text-white hover:scale-105 transition-transform">
-                    <i class="fa-brands fa-instagram text-xl"></i> @greenscreenmonterrey
-                </a>
-            </div>
-        </section>
-
-        <section id="promo" class="py-24 bg-zinc-950">
-            <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-                <div class="text-left">
-                    <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 italic">Cuéntanos de <br><span class="text-primary">tu evento</span></h2>
-                    <p class="text-zinc-500 mb-10 text-lg leading-relaxed">Información personalizada y propuesta a tu medida.</p>
-                </div>
-                <div class="bg-black border border-white/10 p-10 rounded-3xl">
-                    <form id="google-sheet-form" class="space-y-5">
-                        <input name="nombre" type="text" placeholder="NOMBRE COMPLETO" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary" required>
-                        <select name="tipo_evento" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-zinc-500 text-xs font-bold outline-none focus:border-primary" required>
-                            <option value="" disabled selected>CATEGORÍA DEL EVENTO</option>
-                            <option value="Activación de marca">ACTIVACIÓN DE MARCA</option>
-                            <option value="Tus XV">TUS XV</option>
-                            <option value="Boda">BODA</option>
-                            <option value="Evento personal">EVENTO PERSONAL</option>
-                        </select>
-                        <input name="email" type="email" placeholder="EMAIL" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary" required>
-                        <input name="telefono" type="tel" placeholder="WHATSAPP" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary" required>
-                        <button id="submit-btn" type="submit" class="w-full btn-green py-6 rounded-xl uppercase text-xs mt-4">Registrar</button>
-                        <div id="form-status" class="text-center text-[10px] font-black uppercase hidden p-3"></div>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contacto" class="bg-black py-20 border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-3 gap-12 items-center text-center md:text-left">
-                <div>
-                    <div class="flex items-center gap-3 justify-center md:justify-start mb-6">
-                        <div class="w-6 h-4 bg-primary"></div>
-                        <span class="text-xl font-black text-white brand-name">Green Screen Monterrey</span>
-                    </div>
-                    <p class="text-zinc-600 text-[10px] uppercase tracking-[0.3em]">Monterrey, N.L. México<br>hola@greenscreenmty.com<br>Tel: +52 81 4015 9100</p>
-                </div>
-
-                <div class="flex flex-col items-center">
-                    <div class="qr-card p-4 rounded-2xl mb-4 shadow-lg">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/528140159100" class="w-32 h-32" alt="QR">
-                    </div>
-                    <p class="text-[9px] font-black text-primary uppercase tracking-[0.2em]">Escanea para WhatsApp</p>
-                </div>
-
-                <div class="flex flex-col md:items-end gap-6">
-                    <div class="flex justify-center gap-6">
-                        <a href="https://www.instagram.com/greenscreenmonterrey/" target="_blank" class="text-zinc-500 hover:text-primary text-2xl"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://wa.me/528140159100" target="_blank" class="text-zinc-500 hover:text-primary text-2xl"><i class="fa-brands fa-whatsapp"></i></a>
-                    </div>
-                    <p class="text-[8px] text-zinc-900 font-black uppercase tracking-[0.6em]">&copy; 2025 Green Screen Monterrey</p>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        let currentSlideIndex = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.dot');
-        
-        function updateCarousel(index) {
-            slides.forEach(s => s.classList.remove('active'));
-            dots.forEach(d => d.classList.remove('active'));
-            slides[index].classList.add('active');
-            dots[index].classList.add('active');
-            currentSlideIndex = index;
-        }
-
-        function moveSlide(step) {
-            let next = (currentSlideIndex + step + slides.length) % slides.length;
-            updateCarousel(next);
-        }
-
-        function currentSlideTo(index) { updateCarousel(index); }
-
-        setInterval(() => moveSlide(1), 5000);
-
-        // Formulario
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwwyek8kRKmb7MmnEZpLqYIWuPf7XkKDS3NkfLFNHK0Q2440t7I598RItsepZ1bhby9Lg/exec'; 
-        const form = document.getElementById('google-sheet-form');
-        const btn = document.getElementById('submit-btn');
-
-        form.addEventListener('submit', e => {
-            e.preventDefault();
-            btn.innerText = "PROCESANDO...";
-            btn.disabled = true;
-            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-            .then(() => {
-                document.getElementById('form-status').innerText = "✓ REGISTRO EXITOSO";
-                document.getElementById('form-status').classList.remove('hidden');
-                form.reset();
-                btn.innerText = "REGISTRAR";
-                btn.disabled = false;
-            });
-        });
-    </script>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="es"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Green Screen Monterrey | Studio &amp; Entertainment&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Favicon SVG dinámico (Bloque Verde) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;rect width=%22100%22 height=%22100%22 fill=%22%2300FF00%22/&gt;&lt;/svg&gt;"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>html { scroll-behavior: smooth; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>:root { --primary: #00FF00; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.bg-studio { background-color: #000000; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.text-primary { color: var(--primary); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.bg-primary { background-color: var(--primary); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.green-neon-glow { text-shadow: 0 0 15px rgba(0, 255, 0, 0.4); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-green {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--primary);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #000000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-green:hover {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #00cc00;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 5px 20px rgba(0, 255, 0, 0.4);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Estilos del Carrusel */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.carousel-container { position: relative; overflow: hidden; border-radius: 1rem; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.slide { display: none; min-height: 600px; background-size: cover; background-position: center; transition: opacity 0.8s ease-in-out; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.slide.active { display: flex; align-items: flex-end; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: all 0.3s ease; cursor: pointer; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.dot.active { background: var(--primary); width: 24px; border-radius: 4px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.brand-name { text-transform: none !important; font-family: ui-sans-serif, system-ui, sans-serif; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>input::placeholder { color: #52525b; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.qr-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: linear-gradient(145deg, #111, #000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(0, 255, 0, 0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="bg-studio text-gray-100 font-sans antialiased"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Header --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;header class="fixed w-full z-50 top-0 bg-black/90 backdrop-blur-xl border-b border-white/10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between h-20 items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#inicio" class="flex items-center gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-6 bg-primary shadow-[0_0_10px_rgba(0,255,0,0.3)]"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col leading-tight"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xl font-extrabold tracking-tight text-white brand-name"&gt;Green Screen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xl font-extrabold tracking-tight text-white flex items-center brand-name"&gt;Monterrey&lt;span class="text-[8px] align-top ml-0.5"&gt;TM&lt;/span&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;nav class="hidden md:flex items-center space-x-8 text-[10px] uppercase font-black tracking-[0.25em]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#divisiones" class="hover:text-primary transition-colors"&gt;Entretenimiento&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#divisiones" class="hover:text-primary transition-colors"&gt;Producción B2B&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#promo" class="text-primary hover:text-white transition-colors italic"&gt;Cotizar&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#contacto" class="hover:text-primary transition-colors border border-white/20 px-4 py-1.5 rounded-full"&gt;Contacto&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/nav&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;main&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Sección Hero con Carrusel de 6 Imágenes --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="inicio" class="pt-28 pb-12 px-4 max-w-7xl mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="carousel-container shadow-2xl relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Slide 1 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="slide active p-8 md:p-20"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/Wallpaper.jpg');"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-3xl relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h1 class="text-4xl md:text-7xl font-black mb-6 uppercase leading-[0.9] italic tracking-tighter"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Estudio móvil de &lt;br&gt;&lt;span class="text-primary green-neon-glow"&gt;video y fotografía&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Produciendo shows y contenido</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Slide 2 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="slide p-8 md:p-20"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_02.webp');"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-3xl relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-4xl md:text-7xl font-black mb-6 uppercase leading-[0.9] italic tracking-tighter"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Shows &lt;br&gt;&lt;span class="text-primary green-neon-glow"&gt;interactivos&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>La experiencia de un set de TV</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Slide 3 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="slide p-8 md:p-20"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_03.webp');"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-3xl relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-4xl md:text-7xl font-black mb-6 uppercase leading-[0.9] italic tracking-tighter"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Producción &lt;br&gt;&lt;span class="text-primary green-neon-glow"&gt;de video&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Conceptos completos para productos y servicios</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Slide 4 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="slide p-8 md:p-20"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_04.webp');"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-3xl relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-4xl md:text-7xl font-black mb-6 uppercase leading-[0.9] italic tracking-tighter"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Experiencias &lt;br&gt;&lt;span class="text-primary green-neon-glow"&gt;Temáticas&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Para eventos personales, empresariales, exposiciones y educativos</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Slide 5 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="slide p-8 md:p-20"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_05.webp');"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-3xl relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-4xl md:text-7xl font-black mb-6 uppercase leading-[0.9] italic tracking-tighter"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Profesionales &lt;br&gt;&lt;span class="text-primary green-neon-glow"&gt;en acción&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Puntuales en producción y entrega</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Slide 6 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="slide p-8 md:p-20"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>style="background-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%), url('img/carrusel_06.webp');"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="max-w-3xl relative z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-4xl md:text-7xl font-black mb-6 uppercase leading-[0.9] italic tracking-tighter"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Máximo &lt;br&gt;&lt;span class="text-primary green-neon-glow"&gt;Valor&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase italic border-l-2 border-primary pl-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Resuelve por una fracción del costo</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Indicadores --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-20"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="dot active" onclick="currentSlideTo(0)"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="dot" onclick="currentSlideTo(1)"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="dot" onclick="currentSlideTo(2)"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="dot" onclick="currentSlideTo(3)"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="dot" onclick="currentSlideTo(4)"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="dot" onclick="currentSlideTo(5)"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Controles --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="absolute bottom-8 right-8 flex gap-3 z-20"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="moveSlide(-1)" aria-label="Anterior" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:text-black transition-all"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-chevron-left text-xs"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="moveSlide(1)" aria-label="Siguiente" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:text-black transition-all"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-chevron-right text-xs"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Instagram Section --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section class="py-12 px-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between border-y border-white/5 py-10 gap-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-black italic uppercase tracking-tighter text-white"&gt;Con video hagamos historias&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-zinc-500 text-xs uppercase tracking-widest mt-2"&gt;Síguenos en Instagram para ver más&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="https://www.instagram.com/greenscreenmonterrey/" target="_blank" class="flex items-center gap-4 bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-500 px-8 py-4 rounded-full font-black text-xs uppercase tracking-widest text-white hover:scale-105 transition-transform shadow-lg shadow-purple-500/20"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-brands fa-instagram text-xl"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>@greenscreenmonterrey</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Sección de Dos Columnas (Entretenimiento &amp; Producción B2B) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="divisiones" class="py-20 px-6 max-w-7xl mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-2 gap-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Columna 1: Entretenimiento --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-zinc-950 border border-white/10 hover:border-primary/50 transition-all rounded-3xl p-8 md:p-12 flex flex-col justify-between shadow-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-primary font-black text-[10px] uppercase tracking-[0.3em] border-l-2 border-primary pl-3"&gt;Eventos &amp; Shows&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white mt-4 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Entretenimiento</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 text-base leading-relaxed mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Un estudio portátil donde tus invitados son las estrellas.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;ul class="space-y-4 mb-10 text-xs font-bold uppercase tracking-wider text-zinc-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="w-2 h-2 bg-primary inline-block"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Show con juegos interactivos</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="w-2 h-2 bg-primary inline-block"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Karaoke Virtual</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="w-2 h-2 bg-primary inline-block"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Foto y Video Booth</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="seleccionarCategoria('Evento personal')" class="w-full btn-green py-5 rounded-xl uppercase tracking-[0.25em] text-xs cursor-pointer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Cotizar Entretenimiento</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Columna 2: Producción B2B --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-zinc-950 border border-white/10 hover:border-primary/50 transition-all rounded-3xl p-8 md:p-12 flex flex-col justify-between shadow-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-primary font-black text-[10px] uppercase tracking-[0.3em] border-l-2 border-primary pl-3"&gt;Marcas &amp; Empresas&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white mt-4 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Producción &lt;span class="text-primary"&gt;B2B&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-zinc-400 text-base leading-relaxed mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Video y fotografía de producto y servicio.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;ul class="space-y-4 mb-10 text-xs font-bold uppercase tracking-wider text-zinc-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="w-2 h-2 bg-primary inline-block"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Video corporativo</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="w-2 h-2 bg-primary inline-block"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Fotografía y dron</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;li class="flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="w-2 h-2 bg-primary inline-block"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Set móvil con chroma</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="seleccionarCategoria('Evento empresarial')" class="w-full btn-green py-5 rounded-xl uppercase tracking-[0.25em] text-xs cursor-pointer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Cotizar Producción B2B</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Formulario Seccion --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="promo" class="py-24 bg-zinc-950"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-4xl md:text-5xl font-black uppercase leading-none mb-8 italic"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Cuéntanos de &lt;br&gt;&lt;span class="text-primary"&gt;tu evento&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-zinc-500 mb-10 text-lg leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Cuéntanos de ti para recibir información personalizada y una propuesta a tu medida.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex gap-6 items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-col"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-primary font-black text-2xl"&gt;15%&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[9px] uppercase tracking-widest text-zinc-500"&gt;Dcto. Primer Llamado&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-black border border-white/10 p-10 rounded-3xl shadow-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;form id="google-sheet-form" class="space-y-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;input name="nombre" type="text" placeholder="NOMBRE COMPLETO" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary transition-all" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;select id="tipo_evento_select" name="tipo_evento" onchange="this.classList.remove('text-zinc-500'); this.classList.add('text-white');" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-zinc-500 text-xs font-bold outline-none focus:border-primary transition-all appearance-none" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="" disabled selected&gt;CATEGORÍA DEL EVENTO&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="Evento empresarial"&gt;EVENTO EMPRESARIAL&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="Evento personal"&gt;EVENTO PERSONAL&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="Tus XV"&gt;TUS XV&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="Boda"&gt;BODA&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="Graduación"&gt;GRADUACIÓN&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="Posada"&gt;POSADA&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input name="email" type="email" placeholder="EMAIL" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary transition-all" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input name="telefono" type="tel" placeholder="WHATSAPP" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary transition-all" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button id="submit-btn" type="submit" class="w-full btn-green py-6 rounded-xl uppercase tracking-[0.3em] text-xs mt-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Registrar</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="form-status" class="text-center text-[10px] font-black uppercase tracking-widest hidden p-3"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- Nota de privacidad --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-[8px] text-zinc-600 leading-relaxed mt-4 text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>* Los datos proporcionados serán utilizados exclusivamente para contactar y cotizar. No serán vendidos a terceros. Podrían ser utilizados para el envío de promociones, siempre con la posibilidad de solicitar la eliminación de la lista.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Footer --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;footer id="contacto" class="bg-black py-20 border-t border-white/5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-3 gap-12 items-center text-center md:text-left"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Info --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-3 justify-center md:justify-start mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="w-6 h-4 bg-primary"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xl font-black text-white brand-name"&gt;Green Screen Monterrey&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-zinc-600 text-[10px] uppercase tracking-[0.3em] leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Monterrey, N.L. México&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>hola@greenscreenmty.com&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Tel: +52 81 4015 9100</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- QR Code Dinámico --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="qr-card p-4 rounded-2xl mb-4 shadow-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https://wa.me/528140159100" class="w-32 h-32 opacity-90" alt="WhatsApp QR"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-[9px] font-black text-primary uppercase tracking-[0.2em]"&gt;Escanea para WhatsApp&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Redes Sociales --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col md:items-end gap-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-center gap-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;a href="https://www.instagram.com/greenscreenmonterrey/" target="_blank" class="text-zinc-500 hover:text-primary transition-colors text-2xl"&gt;&lt;i class="fa-brands fa-instagram"&gt;&lt;/i&gt;&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;a href="https://wa.me/528140159100" target="_blank" class="text-zinc-500 hover:text-primary transition-colors text-2xl"&gt;&lt;i class="fa-brands fa-whatsapp"&gt;&lt;/i&gt;&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-[8px] text-zinc-900 font-black uppercase tracking-[0.6em]"&gt;&amp;copy; 2026-2027 Green Screen Monterrey&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Lógica del Carrusel</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentSlideIndex = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const slides = document.querySelectorAll('.slide');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const dots = document.querySelectorAll('.dot');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateCarousel(index) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slides.forEach(s =&gt; s.classList.remove('active'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>dots.forEach(d =&gt; d.classList.remove('active'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slides[index].classList.add('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>dots[index].classList.add('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentSlideIndex = index;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function moveSlide(step) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let next = (currentSlideIndex + step + slides.length) % slides.length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateCarousel(next);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function currentSlideTo(index) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateCarousel(index);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let slideInterval = setInterval(() =&gt; moveSlide(1), 5000);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const container = document.querySelector('.carousel-container');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>container.addEventListener('mouseenter', () =&gt; clearInterval(slideInterval));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>container.addEventListener('mouseleave', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>clearInterval(slideInterval);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slideInterval = setInterval(() =&gt; moveSlide(1), 5000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Preselección desde las columnas hacia el formulario</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function seleccionarCategoria(valor) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const select = document.getElementById('tipo_evento_select');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>select.value = valor;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>select.classList.remove('text-zinc-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>select.classList.add('text-white');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('promo').scrollIntoView({ behavior: 'smooth' });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Envío de Formulario a Google Sheets</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const scriptURL = 'https://script.google.com/macros/s/AKfycbwwyek8kRKmb7MmnEZpLqYIWuPf7XkKDS3NkfLFNHK0Q2440t7I598RItsepZ1bhby9Lg/exec';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const form = document.getElementById('google-sheet-form');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const status = document.getElementById('form-status');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const btn = document.getElementById('submit-btn');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>form.addEventListener('submit', e =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btn.innerText = "PROCESANDO...";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btn.disabled = true;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fetch(scriptURL, { method: 'POST', body: new FormData(form)})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.then(response =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>status.innerText = "✓ REGISTRO EXITOSO";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>status.classList.remove('hidden', 'text-red-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>status.classList.add('text-primary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>form.reset();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const select = document.getElementById('tipo_evento_select');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>select.classList.remove('text-white');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>select.classList.add('text-zinc-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.innerText = "LISTO";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>status.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.innerText = "REGISTRAR";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}, 5000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.catch(error =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>status.innerText = "✕ ERROR DE CONEXIÓN";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>status.classList.remove('hidden', 'text-primary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>status.classList.add('text-red-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.innerText = "REINTENTAR";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
 </body>
 </html>
