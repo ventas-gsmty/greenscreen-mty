@@ -45,6 +45,18 @@
             background: linear-gradient(145deg, #111, #000);
             border: 1px solid rgba(0, 255, 0, 0.1);
         }
+
+        /* Transición suave para imágenes de columnas */
+        .preview-img {
+            transition: opacity 0.25s ease-in-out, transform 0.4s ease;
+        }
+        .feature-item {
+            transition: all 0.2s ease;
+        }
+        .feature-item.active-bullet {
+            color: var(--primary);
+            transform: translateX(6px);
+        }
     </style>
 </head>
 <body class="bg-studio text-gray-100 font-sans antialiased">
@@ -189,13 +201,22 @@
             </div>
         </section>
 
-        <!-- Sección de Dos Columnas (Entretenimiento & Producción B2B) -->
+        <!-- Sección de Dos Columnas (Entretenimiento & Producción B2B) con Cambio de Imagen al Hover -->
         <section id="divisiones" class="py-20 px-6 max-w-7xl mx-auto">
             <div class="grid md:grid-cols-2 gap-8">
                 
                 <!-- Columna 1: Entretenimiento -->
-                <div class="bg-zinc-950 border border-white/10 hover:border-primary/50 transition-all rounded-3xl p-8 md:p-12 flex flex-col justify-between shadow-2xl">
+                <div class="bg-zinc-950 border border-white/10 hover:border-primary/50 transition-all rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-2xl">
                     <div>
+                        <!-- Imagen dinámica de Entretenimiento -->
+                        <div class="w-full h-56 md:h-64 rounded-2xl overflow-hidden bg-zinc-900 mb-8 border border-white/5 relative">
+                            <img id="img-entretenimiento" src="img/ent_01.webp" alt="Entretenimiento Green Screen Monterrey" class="preview-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent"></div>
+                            <span id="label-entretenimiento" class="absolute bottom-3 left-4 text-[9px] font-black uppercase tracking-[0.2em] text-primary bg-black/70 px-3 py-1 rounded-full border border-primary/20">
+                                Show con juegos interactivos
+                            </span>
+                        </div>
+
                         <span class="text-primary font-black text-[10px] uppercase tracking-[0.3em] border-l-2 border-primary pl-3">Eventos & Shows</span>
                         <h2 class="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white mt-4 mb-4">
                             Entretenimiento
@@ -203,29 +224,44 @@
                         <p class="text-zinc-400 text-base leading-relaxed mb-8">
                             Un estudio portátil donde tus invitados son las estrellas.
                         </p>
-                        <ul class="space-y-4 mb-10 text-xs font-bold uppercase tracking-wider text-zinc-300">
-                            <li class="flex items-center gap-3">
-                                <span class="w-2 h-2 bg-primary inline-block"></span>
+                        <ul id="list-entretenimiento" class="space-y-4 mb-10 text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            <li onmouseenter="cambiarPreview('entretenimiento', 'img/ent_01.webp', 'Show con juegos interactivos', this)" 
+                                onclick="cambiarPreview('entretenimiento', 'img/ent_01.webp', 'Show con juegos interactivos', this)"
+                                class="feature-item active-bullet flex items-center gap-3 cursor-pointer py-1">
+                                <span class="w-2 h-2 bg-primary inline-block flex-shrink-0"></span>
                                 Show con juegos interactivos
                             </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-2 h-2 bg-primary inline-block"></span>
+                            <li onmouseenter="cambiarPreview('entretenimiento', 'img/ent_02.webp', 'Karaoke Virtual', this)" 
+                                onclick="cambiarPreview('entretenimiento', 'img/ent_02.webp', 'Karaoke Virtual', this)"
+                                class="feature-item flex items-center gap-3 cursor-pointer hover:text-primary py-1">
+                                <span class="w-2 h-2 bg-primary inline-block flex-shrink-0"></span>
                                 Karaoke Virtual
                             </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-2 h-2 bg-primary inline-block"></span>
+                            <li onmouseenter="cambiarPreview('entretenimiento', 'img/ent_03.webp', 'Foto y Video Booth', this)" 
+                                onclick="cambiarPreview('entretenimiento', 'img/ent_03.webp', 'Foto y Video Booth', this)"
+                                class="feature-item flex items-center gap-3 cursor-pointer hover:text-primary py-1">
+                                <span class="w-2 h-2 bg-primary inline-block flex-shrink-0"></span>
                                 Foto y Video Booth
                             </li>
                         </ul>
                     </div>
-                    <button onclick="seleccionarCategoria('Evento personal')" class="w-full btn-green py-5 rounded-xl uppercase tracking-[0.25em] text-xs cursor-pointer">
+                    <button onclick="seleccionarCategoria('Evento personal (XV, Despedida, Boda, Baby Shower, Posada, Aniversario)')" class="w-full btn-green py-5 rounded-xl uppercase tracking-[0.25em] text-xs cursor-pointer">
                         Cotizar Entretenimiento
                     </button>
                 </div>
 
                 <!-- Columna 2: Producción B2B -->
-                <div class="bg-zinc-950 border border-white/10 hover:border-primary/50 transition-all rounded-3xl p-8 md:p-12 flex flex-col justify-between shadow-2xl">
+                <div class="bg-zinc-950 border border-white/10 hover:border-primary/50 transition-all rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-2xl">
                     <div>
+                        <!-- Imagen dinámica de Producción B2B -->
+                        <div class="w-full h-56 md:h-64 rounded-2xl overflow-hidden bg-zinc-900 mb-8 border border-white/5 relative">
+                            <img id="img-b2b" src="img/b2b_01.webp" alt="Producción B2B Green Screen Monterrey" class="preview-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent"></div>
+                            <span id="label-b2b" class="absolute bottom-3 left-4 text-[9px] font-black uppercase tracking-[0.2em] text-primary bg-black/70 px-3 py-1 rounded-full border border-primary/20">
+                                Video corporativo
+                            </span>
+                        </div>
+
                         <span class="text-primary font-black text-[10px] uppercase tracking-[0.3em] border-l-2 border-primary pl-3">Marcas & Empresas</span>
                         <h2 class="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white mt-4 mb-4">
                             Producción <span class="text-primary">B2B</span>
@@ -233,22 +269,28 @@
                         <p class="text-zinc-400 text-base leading-relaxed mb-8">
                             Video y fotografía de producto y servicio.
                         </p>
-                        <ul class="space-y-4 mb-10 text-xs font-bold uppercase tracking-wider text-zinc-300">
-                            <li class="flex items-center gap-3">
-                                <span class="w-2 h-2 bg-primary inline-block"></span>
+                        <ul id="list-b2b" class="space-y-4 mb-10 text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            <li onmouseenter="cambiarPreview('b2b', 'img/b2b_01.webp', 'Video corporativo', this)" 
+                                onclick="cambiarPreview('b2b', 'img/b2b_01.webp', 'Video corporativo', this)"
+                                class="feature-item active-bullet flex items-center gap-3 cursor-pointer py-1">
+                                <span class="w-2 h-2 bg-primary inline-block flex-shrink-0"></span>
                                 Video corporativo
                             </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-2 h-2 bg-primary inline-block"></span>
+                            <li onmouseenter="cambiarPreview('b2b', 'img/b2b_02.webp', 'Fotografía y dron', this)" 
+                                onclick="cambiarPreview('b2b', 'img/b2b_02.webp', 'Fotografía y dron', this)"
+                                class="feature-item flex items-center gap-3 cursor-pointer hover:text-primary py-1">
+                                <span class="w-2 h-2 bg-primary inline-block flex-shrink-0"></span>
                                 Fotografía y dron
                             </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-2 h-2 bg-primary inline-block"></span>
+                            <li onmouseenter="cambiarPreview('b2b', 'img/b2b_03.webp', 'Set móvil con chroma', this)" 
+                                onclick="cambiarPreview('b2b', 'img/b2b_03.webp', 'Set móvil con chroma', this)"
+                                class="feature-item flex items-center gap-3 cursor-pointer hover:text-primary py-1">
+                                <span class="w-2 h-2 bg-primary inline-block flex-shrink-0"></span>
                                 Set móvil con chroma
                             </li>
                         </ul>
                     </div>
-                    <button onclick="seleccionarCategoria('Evento empresarial')" class="w-full btn-green py-5 rounded-xl uppercase tracking-[0.25em] text-xs cursor-pointer">
+                    <button onclick="seleccionarCategoria('Producción de video y fotografía')" class="w-full btn-green py-5 rounded-xl uppercase tracking-[0.25em] text-xs cursor-pointer">
                         Cotizar Producción B2B
                     </button>
                 </div>
@@ -256,15 +298,15 @@
             </div>
         </section>
 
-        <!-- Formulario Seccion -->
+        <!-- Formulario + Cotizador Rápido -->
         <section id="promo" class="py-24 bg-zinc-950">
             <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
                 <div>
                     <h2 class="text-4xl md:text-5xl font-black uppercase leading-none mb-8 italic">
-                        Cuéntanos de <br><span class="text-primary">tu evento</span>
+                        Cotizador rápido <br><span class="text-primary">y contacto</span>
                     </h2>
                     <p class="text-zinc-500 mb-10 text-lg leading-relaxed">
-                        Cuéntanos de ti para recibir información personalizada y una propuesta a tu medida.
+                        Selecciona el tipo de servicio para conocer nuestra tarifa base al instante o recibir una propuesta personalizada.
                     </p>
                     <div class="flex gap-6 items-center">
                         <div class="flex flex-col">
@@ -276,23 +318,38 @@
 
                 <div class="bg-black border border-white/10 p-10 rounded-3xl shadow-2xl">
                     <form id="google-sheet-form" class="space-y-5">
-                        <input name="nombre" type="text" placeholder="NOMBRE COMPLETO" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary transition-all" required>
-                        <select id="tipo_evento_select" name="tipo_evento" onchange="this.classList.remove('text-zinc-500'); this.classList.add('text-white');" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-zinc-500 text-xs font-bold outline-none focus:border-primary transition-all appearance-none" required>
-                            <option value="" disabled selected>CATEGORÍA DEL EVENTO</option>
-                            <option value="Evento empresarial">EVENTO EMPRESARIAL</option>
-                            <option value="Evento personal">EVENTO PERSONAL</option>
-                            <option value="Tus XV">TUS XV</option>
-                            <option value="Boda">BODA</option>
-                            <option value="Graduación">GRADUACIÓN</option>
-                            <option value="Posada">POSADA</option>
-                        </select>
+                        <input name="nombre" type="text" placeholder="NOMBRE" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary transition-all" required>
+                        
+                        <div class="relative">
+                            <select id="tipo_evento_select" name="tipo_evento" onchange="this.classList.remove('text-zinc-500'); this.classList.add('text-white');" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 pr-12 text-zinc-500 text-xs font-bold outline-none focus:border-primary transition-all appearance-none" required>
+                                <option value="" disabled selected>¿CÓMO PODEMOS AYUDARTE?</option>
+                                <option value="Evento personal (XV, Despedida, Boda, Baby Shower, Posada, Aniversario)">EVENTO PERSONAL (XV, DESPEDIDA, BODA, BABY SHOWER, POSADA, ANIVERSARIO)</option>
+                                <option value="Evento Corporativo (Activación de marca, Amenidad, Posada)">EVENTO CORPORATIVO (ACTIVACIÓN DE MARCA, AMENIDAD, POSADA)</option>
+                                <option value="Producción de video y fotografía">PRODUCCIÓN DE VIDEO Y FOTOGRAFÍA</option>
+                                <option value="Stand para Expo">STAND PARA EXPO</option>
+                                <option value="Mundo Educativo">MUNDO EDUCATIVO</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down text-zinc-500 text-xs absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <input name="email" type="email" placeholder="EMAIL" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary transition-all" required>
                             <input name="telefono" type="tel" placeholder="WHATSAPP" class="w-full bg-zinc-900 border border-white/10 rounded-xl p-5 text-white text-xs font-bold outline-none focus:border-primary transition-all" required>
                         </div>
-                        <button id="submit-btn" type="submit" class="w-full btn-green py-6 rounded-xl uppercase tracking-[0.3em] text-xs mt-4">
-                            Registrar
+
+                        <button id="submit-btn" type="submit" class="w-full btn-green py-6 rounded-xl uppercase tracking-[0.25em] text-xs mt-4 cursor-pointer">
+                            Cotizar / Registrar
                         </button>
+
+                        <!-- Respuesta dinámica del Cotizador Rápido -->
+                        <div id="cotizador-resultado" class="hidden rounded-2xl bg-zinc-900/90 border border-primary/40 p-6 text-left space-y-3 mt-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-black uppercase tracking-[0.25em] text-primary">✓ Registro recibido · Cotización Rápida</span>
+                            </div>
+                            <p id="cotizador-texto" class="text-white text-sm md:text-base font-bold leading-relaxed"></p>
+                            <div id="cotizador-extra" class="pt-2"></div>
+                        </div>
+
                         <div id="form-status" class="text-center text-[10px] font-black uppercase tracking-widest hidden p-3"></div>
                         
                         <!-- Nota de privacidad -->
@@ -317,7 +374,7 @@
                     </div>
                     <p class="text-white text-xs md:text-sm font-medium tracking-[0.15em] leading-relaxed">
                         Monterrey, N.L. México<br>
-                        ventas@greenscreenmty.com<br>
+                        hola@greenscreenmty.com<br>
                         Tel: +52 81 4015 9100
                     </p>
                 </div>
@@ -374,6 +431,29 @@
             slideInterval = setInterval(() => moveSlide(1), 5000);
         });
 
+        // Cambio dinámico de imagen al pasar el pointer por los bullets de las columnas
+        function cambiarPreview(columna, imgSrc, etiqueta, elementoLista) {
+            const img = document.getElementById('img-' + columna);
+            const label = document.getElementById('label-' + columna);
+            const lista = document.getElementById('list-' + columna);
+
+            if (img && img.getAttribute('src') !== imgSrc) {
+                img.style.opacity = '0.35';
+                setTimeout(() => {
+                    img.setAttribute('src', imgSrc);
+                    if (label) label.innerText = etiqueta;
+                    img.style.opacity = '1';
+                }, 120);
+            }
+
+            if (lista && elementoLista) {
+                lista.querySelectorAll('.feature-item').forEach(item => {
+                    item.classList.remove('active-bullet');
+                });
+                elementoLista.classList.add('active-bullet');
+            }
+        }
+
         // Preselección desde las columnas hacia el formulario
         function seleccionarCategoria(valor) {
             const select = document.getElementById('tipo_evento_select');
@@ -383,38 +463,58 @@
             document.getElementById('promo').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Envío de Formulario a Google Sheets
+        // Envío de Formulario a Google Sheets + Lógica del Cotizador Rápido
         const scriptURL = 'https://script.google.com/macros/s/AKfycbwwyek8kRKmb7MmnEZpLqYIWuPf7XkKDS3NkfLFNHK0Q2440t7I598RItsepZ1bhby9Lg/exec'; 
         const form = document.getElementById('google-sheet-form');
         const status = document.getElementById('form-status');
         const btn = document.getElementById('submit-btn');
+        const cotizadorBox = document.getElementById('cotizador-resultado');
+        const cotizadorTexto = document.getElementById('cotizador-texto');
+        const cotizadorExtra = document.getElementById('cotizador-extra');
+
+        function mostrarRespuestaCotizador(categoriaSeleccionada, nombreUsuario) {
+            const opcionesConPrecio = [
+                'Evento personal (XV, Despedida, Boda, Baby Shower, Posada, Aniversario)',
+                'Evento Corporativo (Activación de marca, Amenidad, Posada)'
+            ];
+
+            cotizadorBox.classList.remove('hidden');
+
+            if (opcionesConPrecio.includes(categoriaSeleccionada)) {
+                cotizadorTexto.innerHTML = '<span class="text-primary text-xl font-black">$12,500</span> por una hora de show interactivo y 50 minutos de video booth para invitados.';
+                cotizadorExtra.innerHTML = '<p class="text-[10px] text-zinc-400 uppercase tracking-wider">Aplica tu <span class="text-primary font-bold">15% de descuento</span> de primer llamado al confirmar por WhatsApp.</p>';
+            } else {
+                cotizadorTexto.innerText = 'Contáctanos para detallar mejor tu presupuesto.';
+                const mensajeWA = encodeURIComponent(`Hola Green Screen Monterrey, soy ${nombreUsuario}. Me interesa cotizar: ${categoriaSeleccionada}`);
+                cotizadorExtra.innerHTML = `<a href="https://wa.me/528140159100?text=${mensajeWA}" target="_blank" class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest bg-primary text-black px-4 py-2.5 rounded-lg hover:bg-green-400 transition-all"><i class="fa-brands fa-whatsapp text-sm"></i> Detallar por WhatsApp</a>`;
+            }
+        }
 
         form.addEventListener('submit', e => {
             e.preventDefault();
+            const categoriaElegida = document.getElementById('tipo_evento_select').value;
+            const nombreCapturado = form.querySelector('input[name="nombre"]').value;
+
             btn.innerText = "PROCESANDO...";
             btn.disabled = true;
+            status.classList.add('hidden');
 
             fetch(scriptURL, { method: 'POST', body: new FormData(form)})
             .then(response => {
-                status.innerText = "✓ REGISTRO EXITOSO";
-                status.classList.remove('hidden', 'text-red-500');
-                status.classList.add('text-primary');
+                mostrarRespuestaCotizador(categoriaElegida, nombreCapturado);
                 form.reset();
                 const select = document.getElementById('tipo_evento_select');
                 select.classList.remove('text-white');
                 select.classList.add('text-zinc-500');
-                btn.innerText = "LISTO";
+                btn.innerText = "COTIZAR / REGISTRAR";
                 btn.disabled = false;
-                setTimeout(() => {
-                    status.classList.add('hidden');
-                    btn.innerText = "REGISTRAR";
-                }, 5000);
             })
             .catch(error => {
-                status.innerText = "✕ ERROR DE CONEXIÓN";
+                mostrarRespuestaCotizador(categoriaElegida, nombreCapturado);
+                status.innerText = "Nota: Si no recibes confirmación, escríbenos directo por WhatsApp.";
                 status.classList.remove('hidden', 'text-primary');
-                status.classList.add('text-red-500');
-                btn.innerText = "REINTENTAR";
+                status.classList.add('text-zinc-400');
+                btn.innerText = "COTIZAR / REGISTRAR";
                 btn.disabled = false;
             });
         });
